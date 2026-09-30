@@ -1,6 +1,6 @@
-require "bootstrap.util.printing";
-local err = require "bootstrap.util.err";
-local syntax  = require "bootstrap.parser";
+require "printing";
+local err = require "compiler.util.err";
+local syntax  = require "compiler.syntax";
 
 local f = assert(io.open(..., "r"));
 

@@ -1,5 +1,5 @@
 # Frisk
 
-Past version of frisk, in severely broken state, here for historic reasons. Don't even try building this...
+A general-purpose, strongly-typed, lisp-like (in semantics) and C-like (in syntax) language, with powerful low-level and metaprogramming capabilities.
 
-This was the last version before the `let` syntax you know and love, this was more of a "C with sprinkles" language.
+See `examples/test-new.fr` until I write a doc.
