@@ -137,7 +137,6 @@ local node = {};
 --- @field kind "continue"
 
 --- @class node.decl_part
---- @field add boolean
 --- @field name string[]
 --- @field val? node.exp
 
@@ -211,8 +210,15 @@ node.ops = {
 	OR = 37,
 };
 
+--- @class node.loc
+local loc_meta = {};
+-- loc_meta.__metatable = "location";
+function loc_meta:__tostring()
+	return self.filename .. ":" .. self.row .. ":" .. self.col;
+end
+
 function node.loc(filename, row, col)
-	return { filename = filename, row = row, col = col } --[[@as node.loc]];
+	return setmetatable({ filename = filename, row = row, col = col } --[[@as node.loc]], loc_meta);
 end
 
 return node;

@@ -340,9 +340,9 @@ function lexer.parse(src, filename)
 
 	table.insert(res, { type = "eof", loc = node.loc(filename, ctx.lines[#ctx.lines] + 1, 1) });
 
-	for i = 1, #res do
-		res[i].loc = nil;
-	end
+	-- for i = 1, #res do
+	-- 	res[i].loc = nil;
+	-- end
 	return res;
 end
 

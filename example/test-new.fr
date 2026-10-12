@@ -50,16 +50,16 @@ let stdint = import("std/int");
 // Namespaces can be mixed and matched, which can produce extensions:
 
 let stdint = import("std/int");
-let stdint += import("myext/int");
+let stdint = import("myext/int");
 
 // An ambient `import` statement will append to the current namespace (be careful with overrides):
 
-let outer += import("std/int");
+let outer = import("std/int");
 let int a = 10;
 
 // Each type is implicitly a namespace as well, so it supports this, so long as the type is the exact same:
 let int = import("std/int").int;
-let int += import("myext/int").int;
+let int = import("myext/int").int;
 
 // You can also ask the compiler to partially evaluate your functions by a parameter
 // If all the parameters are comptime, you have effectively made compile-time evaluation

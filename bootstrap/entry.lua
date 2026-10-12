@@ -7,7 +7,8 @@ local f = assert(io.open(..., "r"));
 local ok, res, loc = err.catch(syntax, f:read "a", (...));
 
 if not ok then
-	assert(loc);
+	print(res, loc);
+	assert(loc, res);
 	print(loc.filename .. ":" .. loc.row .. ":" .. loc.col .. ": " .. res);
 else
 	pprint(res);

@@ -614,7 +614,7 @@ local function parse_decl(toks, i, force_keywords, attribs)
 
 	test_j, test_ok = parse_decl_name(toks, test_j);
 	if test_ok then
-		test_j, test_ok = parse_any_op(toks, test_j, { ",", "=", ";", "(", "+=" });
+		test_j, test_ok = parse_any_op(toks, test_j, { ",", "=", ";", "(" });
 	end
 
 	if not test_ok then
@@ -630,14 +630,14 @@ local function parse_decl(toks, i, force_keywords, attribs)
 
 		local force_semicolon = true;
 
-		j, ok = parse_any_op(toks, j, { "=", "+=", "+", "(" });
-		if not ok or ok == "+" then
-			table.insert(parts, { name = name, add = ok == "+" } --[[@as node.decl_part]]);
-		elseif ok == "=" or ok == "+=" then
+		j, ok = parse_any_op(toks, j, { "=", "(" });
+		if not ok then
+			table.insert(parts, { name = name } --[[@as node.decl_part]]);
+		elseif ok == "=" then
 			j, val = parse_exp(toks, j);
 			if not val then error(toks[j].loc, "expected declaration value") end
 
-			table.insert(parts, { name = name, add = ok == "+=", val = val } --[[@as node.decl_part]]);
+			table.insert(parts, { name = name, val = val } --[[@as node.decl_part]]);
 		elseif ok == "(" then
 			local sig, body;
 			local func_loc = toks[j].loc;
@@ -648,7 +648,7 @@ local function parse_decl(toks, i, force_keywords, attribs)
 			j, body = parse_stm(toks, j);
 			if not body then error(toks[j].loc, "expected function body") end
 
-			table.insert(parts, { name = name, add = true, val = { kind = "func", loc = func_loc, body = body, sig = sig } --[[@as node.func]] } --[[@as node.decl_part]]);
+			table.insert(parts, { name = name, val = { kind = "func", loc = func_loc, body = body, sig = sig } --[[@as node.func]] } --[[@as node.decl_part]]);
 
 			force_semicolon = false;
 		end
