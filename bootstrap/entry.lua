@@ -1,6 +1,7 @@
 require "bootstrap.util.printing";
 local err = require "bootstrap.util.err";
 local syntax  = require "bootstrap.parser";
+local resolve = require "bootstrap.resolver.resolve";
 
 local f = assert(io.open(..., "r"));
 
@@ -10,7 +11,9 @@ if not ok then
 	assert(loc);
 	print(loc.filename .. ":" .. loc.row .. ":" .. loc.col .. ": " .. res);
 else
-	pprint(res);
+	local resolved, msg, resolve_loc = err.catch(resolve, res);
+	if not resolved then print(resolve_loc, msg) end
+	pprint(resolved);
 end
 -- 	--- @cast res walk.file
 -- 	for i = #res, 1, -1 do
